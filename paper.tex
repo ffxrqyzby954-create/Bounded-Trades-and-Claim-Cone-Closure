@@ -1,0 +1,187 @@
+\documentclass[10pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\ifdefined\pdfglyphtounicode
+\IfFileExists{glyphtounicode-cmr.tex}{\input{glyphtounicode-cmr.tex}}{}
+\pdfgentounicode=1
+\fi
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype,booktabs,array,enumitem,longtable,calc}
+\usepackage{xspace}
+\usepackage[hidelinks]{hyperref}
+\setlist{itemsep=2pt,topsep=5pt}
+\setlength{\emergencystretch}{3em}
+\allowdisplaybreaks[2]
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\Law}{\operatorname{Law}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\aff}{\operatorname{aff}}
+\newcommand{\ri}{\operatorname{ri}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\co}{\preceq_{\mathrm{cx}}}
+\newcommand{\MM}{\mathcal M}
+\newcommand{\SSM}{\mathcal S}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\res}{\mathbin{\upharpoonright}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\NWZ}{Nutz, Wang and Zhang\xspace}
+\newcommand{\sectiontitle}[1]{\section{#1}}
+\newcommand{\AW}{\mathcal{AW}_1}
+\title[Approximating attainable claims]{Approximating attainable claims by bounded trades}
+\author{Zhouding Liu}
+\date{Preliminary Research Draft, December 31, 2026}
+\subjclass[2020]{91G10, 60G40}
+\keywords{Transaction costs, solvency cone, integrable decomposition, weighted closure, stopping time}
+\begin{document}
+\begin{abstract}
+An integrable terminal portfolio can be the sum of trades with no moments at all.
+We show that every such decomposition can be stopped just before a large trade
+so that the resulting trades are bounded and the terminal error is arbitrarily
+small in a prescribed weighted $L^p$ norm, $1\le p<\infty$.
+A sequence of stopped strategies can be chosen to agree eventually with the
+given strategy on almost every path. This gives the closure assertion in
+Problem 4.17 of Jacka, Berkaoui and Warren.
+\end{abstract}
+\maketitle
+\section{Stopping a decomposition}
+
+Fix a filtered probability space $(\Omega,\mathcal F,(\mathcal F_t)_{t=0}^T,\Pp)$
+with $T<\infty$. A portfolio starts at zero and the net transfer at date
+$t$ is a finite $\mathcal F_t$-measurable vector $\xi_t$ in $\R^d$.
+Write $H_{-1}=0$, $H_t=\sum_{s=0}^t\xi_s$ and $X=H_T$.
+Only $X$ will be required to be integrable. For a strictly positive
+integrable $\mathcal F_T$-measurable weight $\varphi$ put
+$\mu=\varphi\,\Pp$ and write $L^p_\varphi=L^p(\mu;\R^d)$.
+
+The problem with truncating the transfers separately is that an arbitrarily
+large second transfer can cancel the first. Keeping only one of them can
+create a large terminal position even if $X=0$. We choose a separate
+threshold at each date, after fixing all earlier thresholds. This makes the
+cost of abandoning the strategy at the next date controllable.
+
+\begin{theorem}\label{thm:stop}
+Let $1\le p<\infty$ and $X\in L^p_\varphi$. For every $\eps>0$ there are
+finite positive deterministic numbers $m_0,\ldots,m_T$ such that the stopping time
+\[
+ \tau=\min\big(\{t\le T:|\xi_t|>m_t\}\cup\{T+1\}\big)
+\]
+satisfies
+\[
+ \left\|X-\sum_{t=0}^T\ind_{\{\tau>t\}}\xi_t\right\|_{L^p_\varphi}<\eps.
+\]
+The thresholds may be required to exceed arbitrary finite lower bounds.
+\end{theorem}
+
+\begin{proof}
+Suppose $m_0,\ldots,m_{t-1}$ have been fixed. Put $M_{t-1}=\sum_{s<t}m_s$.
+Since $\mu$ is finite, $(|X|+M_{t-1})^p$ is integrable. Choose $m_t$ so large that
+\begin{equation}\label{eq:budget}
+ \int_{\{|\xi_t|>m_t\}} (|X|+M_{t-1})^p\dd\mu
+ < \frac{\eps^p}{T+1}.
+\end{equation}
+This is possible by dominated convergence, including at $t=0$ where
+$M_{-1}=0$. On $\{\tau=t\}$ all trades before $t$ are retained and the
+terminal portfolio of the stopped strategy is $H_{t-1}$. Its norm is at
+most $M_{t-1}$. The contribution of this event to the $p$th power of
+the error is bounded by the integral in \eqref{eq:budget}. On
+$\{\tau=T+1\}$ the error vanishes. Summing proves the assertion.
+\end{proof}
+
+\begin{corollary}\label{cor:dom}
+One can choose stopping times $\tau_n$ as above, increasing to $T+1$
+almost surely, so that the stopped terminal portfolios $X_n$ satisfy
+$|X_n|\le Y$ for a common $Y\in L^p(\mu)$.
+\end{corollary}
+\begin{proof}
+Use $\eps=2^{-n}$, with each threshold at least $n$ and at least as large as
+the preceding threshold at that date. The transfers are finite and there are
+only finitely many dates, so every trade is eventually retained almost surely.
+Take $Y=|X|+\sum_{n\ge1}|X_n-X|$. Minkowski's inequality for partial sums
+and monotone convergence give $\|Y\|_p\le\|X\|_p+1$.
+\end{proof}
+
+\section{The closure of the claim cone}
+
+Let $D_t\subset L^0(\mathcal F_t;\R^d)$ be a nonempty set of allowed
+transfers satisfying
+\begin{equation}\label{eq:local}
+ \xi\in D_t,\quad B\in\mathcal F_t\quad\Longrightarrow\quad
+ \ind_B\xi\in D_t.
+\end{equation}
+Put $A=\sum_{t=0}^T D_t$ and $D_t^b=D_t\cap L^\infty$.
+All closures below are in $L^p_\varphi$.
+\begin{proposition}
+For $1\le p<\infty$,
+\[
+ \overline{\sum_{t=0}^T D_t^b}
+ =\overline{\sum_{t=0}^T (D_t\cap L^p_\varphi)}
+ =\overline{A\cap L^p_\varphi}.
+\]
+If $A$ is closed in probability the rightmost closure may be omitted.
+\end{proposition}
+\begin{proof}
+For $X\in A\cap L^p_\varphi$ choose any decomposition $X=\sum_t\xi_t$
+with $\xi_t\in D_t$. The event $\{\tau>t\}$ belongs to $\mathcal F_t$.
+Hence each transfer of Theorem~\ref{thm:stop} belongs to $D_t^b$ by
+\eqref{eq:local}. The remaining inclusions follow from finiteness of $\mu$.
+For the last statement note that, for $a,\delta>0$,
+\[
+ \Pp(|U|>a)\le \Pp(\varphi<\delta)+\delta^{-1}a^{-p}
+ \|U\|_{L^p_\varphi}^p .
+\]
+Norm convergence therefore implies convergence in probability.
+\end{proof}
+
+In the proportional transaction cost model of \cite{JBW}, $K_t$ is the
+solvency cone generated by the coordinate vectors $e_i$ and the vectors
+$\pi_t^{ij}e_i-e_j$ of an adapted bid--ask process.
+Take $D_t=L^0(-K_t;\mathcal F_t)$, the set of measurable selections, and
+assume that $A$ is closed in probability. Define
+\[
+ C_t=\{\xi\in L^0(\mathcal F_t;\R^d):
+      c\xi\in A\ \text{for every }c\in L^\infty_+(\mathcal F_t)\}.
+\]
+Since $D_t\subset C_t\subset A$ and $A$ is a convex cone,
+the preceding proposition yields
+\[
+ A\cap L^p_\varphi
+   =\overline{\sum_{t=0}^T(C_t\cap L^p_\varphi)}
+   =\overline{\sum_{t=0}^T D_t^b}.
+\]
+For $p=1$ and $0<\varphi\le1$ this answers the closure question in
+\cite[Problem 4.17]{JBW}. The argument uses no absence of arbitrage.
+The stronger exact decomposition in their equation (4.4) is a separate
+matter. A counterexample for unit weight is recorded in \cite{MF}.
+The thresholds in Theorem~\ref{thm:stop} depend on the target error
+and need not stay bounded as that error tends to zero.
+
+\begin{thebibliography}{9}
+\bibitem{JBW} S.~Jacka, A.~Berkaoui and J.~Warren,
+\emph{No-arbitrage and closure results for trading cones with transaction costs},
+Finance Stoch. \textbf{12} (2008), 583--600.
+\href{https://arxiv.org/abs/math/0602178v3}{arXiv:math/0602178v3}.
+\bibitem{MF} MathFinLib, \emph{Integrable decomposition of the claim cone
+under transaction costs, up to closure},
+\href{https://github.com/formal-applied-math/mathfinlib/issues/1419}{MF-OP-075, issue 1419},
+and the counterexample in
+\href{https://github.com/formal-applied-math/mathfinlib/blob/main/MathFinLib/Pricing/BidAskDecomposition.lean}{BidAskDecomposition.lean}.
+\end{thebibliography}
+\end{document}
